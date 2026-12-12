@@ -6,7 +6,7 @@ Sistema web para que el área de informática de una institución **controle sus
 
 > *Web system for an IT department: hardware inventory, assignment to staff, maintenance history and support tickets.*
 
-**[▶ Probar la demo](https://gestion-ti-demo.netlify.app/)**: panel, inventario y tickets con datos ficticios.
+**[▶ Probar la demo](https://gestiontidemo.netlify.app/)**: panel, inventario y tickets con datos ficticios.
 
 > ℹ️ Este repositorio es una **muestra pública**. El código completo es privado porque se hizo para una institución.
 
