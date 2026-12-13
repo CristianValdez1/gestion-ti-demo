@@ -1,61 +1,70 @@
-# 🖥️ Gestión de equipos TI y tickets de soporte
+# ParqueTI · Gestión de equipos TI y tickets de soporte
 
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-Sistema web para que el área de informática de una institución **controle sus equipos tecnológicos**: qué equipos hay, a quién se le asignó cada uno, su mantenimiento y los tickets de soporte.
+Sistema web para que el área de informática de una institución **controle su parque informático**: qué equipos hay, quién tiene cada uno, qué se les hizo y cuándo. Cada equipo tiene su **ficha con todo su historial**: entregas, devoluciones, mantenimientos, cambios de piezas y tickets.
 
-> *Web system for an IT department: hardware inventory, assignment to staff, maintenance history and support tickets.*
+> *IT asset management for an institution: hardware inventory with full traceability, assignments, preventive and corrective maintenance, part replacements and support tickets.*
 
-**[▶ Probar la demo](https://gestiontidemo.netlify.app/)**: panel, inventario y tickets con datos ficticios.
+**[▶ Probar la demo](https://gestiontidemo.netlify.app/)**: elige arriba si entras como Jefe de TI, Técnico o Usuario.
 
-> ℹ️ Este repositorio es una **muestra pública**. El código completo es privado porque se hizo para una institución.
+> Este repositorio es una **muestra pública** con datos inventados. El código completo es privado porque se hizo para una institución.
+
+![Ficha de un equipo con su historial](capturas/09-gestion-ti.png)
 
 ---
 
-## ✨ Qué hace
+## Qué puedes probar
+
+| Rol | Qué hace |
+|---|---|
+| **Jefe de TI** | Ve el tablero con lo que necesita atención, entrega y recibe equipos, programa mantenimientos, asigna tickets a los técnicos y revisa la auditoría. |
+| **Técnico** | Ve su trabajo del día, atiende tickets y mantenimientos, y registra cambios de piezas con foto y motivo. |
+| **Usuario** | Ve los equipos a su cargo, reporta un problema y califica la atención. |
+
+Un ticket recorre todo el camino: **el usuario lo crea → el jefe lo asigna → el técnico lo atiende y lo cierra → el usuario lo califica**. Cada paso queda en el historial del equipo y en la auditoría.
+
+---
+
+## Qué hace el sistema real
 
 | Módulo | Qué resuelve |
 |---|---|
-| **Panel** | Resumen de equipos: cuántos hay, cuántos están asignados o en mantenimiento y cuántos tickets están abiertos |
-| **Equipos** | Inventario con tipo de activo, marca, serie y estado |
-| **Equipos de red** | Switches, routers y puntos de acceso |
-| **Software** | Licencias y software instalado |
-| **Personal y dependencias** | A quién y a qué oficina se asigna cada equipo |
-| **Mantenimientos** | Historial de mantenimientos preventivos y correctivos |
-| **Tickets** | Pedidos de soporte con su estado: abierto, en proceso o resuelto |
-| **Proveedores y marcas** | Catálogos de apoyo |
-| **Seguridad y auditoría** | Usuarios, roles y registro de quién cambió qué |
+| **Equipos** | Código patrimonial, serie, tipo, marca, proveedor, factura, garantía, fotos y estado |
+| **Componentes** | Procesador, memoria, disco y demás piezas de cada equipo |
+| **Software y licencias** | Programas instalados, código de licencia y fecha de vencimiento |
+| **Red** | IP, MAC, puerta de enlace y VLAN |
+| **Asignaciones** | A qué persona y a qué oficina se entrega cada equipo, y cuándo lo devuelve |
+| **Mantenimientos** | Preventivos y correctivos, con técnicos, trabajo realizado y cambio de piezas |
+| **Tickets** | Prioridad, categoría, técnico, tiempo de atención, calificación y piezas cambiadas |
+| **Avisos** | Licencias y garantías por vencer, mantenimientos próximos o atrasados |
+| **Seguridad y auditoría** | Usuarios, roles con permisos por menú y registro de quién cambió qué |
 
 ---
 
-## 🏗️ Arquitectura
+## Arquitectura
 
 ```
 Api           → ASP.NET Core Web API (controladores REST)
-Dominio       → entidades, reglas de negocio, EF Core (Code First)
+Dominio       → entidades, reglas de negocio, Entity Framework Core
 Intercambio   → DTOs
-Frontend      → React 19 + Vite + Redux Toolkit
+Frontend      → React + Vite
 ```
 
 - **Arquitectura en capas** con inyección de dependencias.
-- **Result Pattern**: los errores se devuelven como respuestas claras, sin excepciones.
-- **Borrado lógico** con *query filters* de EF Core: nada se pierde de verdad.
-- **Despliegue con Docker.**
+- **Borrado lógico**: nada se pierde, el historial de cada equipo se conserva.
+- **Auditoría** de cada cambio: quién, qué, cuándo y desde dónde.
 
 ---
 
-## 🛠️ Tecnologías
+## Capturas
 
-`C#` `.NET 10` `ASP.NET Core` `Entity Framework Core` `PostgreSQL` `React 19` `Vite` `Redux Toolkit` `Docker`
-
----
-
-## 📸 Capturas
-
-![Panel de Gestión TI](capturas/09-gestion-ti.png)
+| Tablero del jefe de TI | Inventario de equipos |
+|---|---|
+| ![Tablero](capturas/01-tablero.png) | ![Equipos](capturas/02-equipos.png) |
+| **Tickets de soporte** | **Mantenimientos** |
+| ![Tickets](capturas/03-tickets.png) | ![Mantenimientos](capturas/05-mantenimientos.png) |
 
 ---
 
-## 👤 Autor
-
-**Cristian Valdez** — [GitHub](https://github.com/CristianValdez1)
+**Cristian Valdez** · [Portafolio](https://cristianvaldez.netlify.app/) · [GitHub](https://github.com/CristianValdez1)
