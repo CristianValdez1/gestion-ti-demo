@@ -9,6 +9,8 @@ Sistema web para que el área de informática de una institución **controle su 
 **[▶ Probar la demo](https://gestiontidemo.netlify.app/)**: elige arriba si entras como Jefe de TI, Técnico o Usuario.
 
 > **Sobre el código de este repositorio:** la demo está hecha en HTML, CSS y JavaScript para que funcione en cualquier navegador sin instalar nada, con datos inventados. **El sistema real está hecho en C# (.NET), React y PostgreSQL**, con arquitectura en capas. Ese código es privado porque se hizo para una institución; aquí se muestra cómo funciona y cómo está armado.
+>
+> **¿Quieres ver cómo está hecho por dentro?** La arquitectura en capas que uso en .NET y React está en [agrocaja-arquitectura](https://github.com/CristianValdez1/agrocaja-arquitectura), con pruebas automáticas, JWT y Docker.
 
 ![Ficha de un equipo con su historial](capturas/09-gestion-ti.png)
 
